@@ -32,7 +32,7 @@ That exceeds the linear drive capability of the op-amps used here. If the op-amp
 
 ### 1. C1 isolates the source from the DC bias
 
-Audio from **P1** swings above and below the source's ground. With a single battery supply, U1A cannot reproduce the negative half of a ground-centred waveform directly. **R1 and R2** form a voltage divider that shifts the operating point of the non-inverting input to half the supply.
+Audio from **P1** swings above and below the source's ground. With a single battery supply, the opamp cannot reproduce the negative half of a ground-centred waveform directly. **R1 and R2** form a voltage divider that shifts the operating point of the non-inverting input to half the supply.
 
 $$
 V_{\mathrm{bias}} = V_{CC}\frac{R_2}{R_1+R_2}
@@ -45,7 +45,7 @@ For a low-impedance source, C1 sees approximately 15 kΩ in parallel with 15 kΩ
 
 ### 2. R3, R4 and C2 set the voltage gain
 
-U1A operates as a non-inverting amplifier. **R4 (10 kΩ)** returns the output voltage from the junction of Q5 and Q6 to the inverting input. **R3 (10 kΩ)** and **C2 (4.7 µF)** connect that input to ground in series.
+The opamp operates as a non-inverting amplifier. **R4 (10 kΩ)** returns the output voltage from the junction of Q5 and Q6 to the inverting input. **R3 (10 kΩ)** and **C2 (4.7 µF)** connect that input to ground in series.
 
 - **At DC**, C2 acts as an open circuit. With negligible op-amp input current, there is almost no voltage drop across R4. The inverting input sees the full output voltage, so the loop settles at unity gain. The output rests near 2.25 V.
 - **At midband**, C2 has much less impedance than R3. R3 and R4 then feed back half of the AC output. To make that half equal the AC input, the amplifier produces twice the input swing.
@@ -91,9 +91,9 @@ A useful bench check is to measure the DC voltage across each resistor with no a
 
 ### 6. Global feedback corrects output-stage errors
 
-The connection point of **R4** is important. It samples the actual push-pull output **after Q5 and Q6, before C3**. U1A therefore compares the input with a scaled version of the voltage the transistor stage actually produces.
+The connection point of **R4** is important. It samples the actual push-pull output **after Q5 and Q6, before C3**. The opamp therefore compares the input with a scaled version of the voltage the transistor stage actually produces.
 
-Suppose the output falls short during the handoff between branches. The voltage at the inverting input falls below the non-inverting input, so U1A raises its drive. If the output rises too far, U1A reduces its drive. The waveform at U1A's output can therefore differ from the desired audio waveform as it compensates for transistor nonlinearity.
+Suppose the output falls short during the handoff between branches. The voltage at the inverting input falls below the non-inverting input, so opamp raises its drive. If the output rises too far, opamp reduces its drive. The waveform at U1A's output can therefore differ from the desired audio waveform as it compensates for transistor nonlinearity.
 
 This correction depends on available loop gain, bandwidth and voltage headroom. It cannot recover a clipped signal or correct attenuation introduced by C3 outside the loop.
 
@@ -103,7 +103,7 @@ This correction depends on available loop gain, bandwidth and voltage headroom. 
 
 | Measurement point | Minimum | Idle | Maximum |
 | --- | ---: | ---: | ---: |
-| U1A non-inverting input | 2.15 V | 2.25 V | 2.35 V |
+| opamp non-inverting input | 2.15 V | 2.25 V | 2.35 V |
 | Q5/Q6 output before C3 | 2.05 V | 2.25 V | 2.45 V |
 | Speaker after C3 | ≈ −0.20 V | 0 V | ≈ +0.20 V |
 
@@ -117,7 +117,7 @@ This explains why the output capacitor has a much larger capacitance than C1. It
 
 ## Debugging the PCB
 
-**C4 (4.7 µF)** decouples the supply across U1A’s power pins. It provides a local source of current during rapid changes in load. During testing, I added a 100 nF ceramic capacitor directly across those pins.
+**C4 (4.7 µF)** decouples the supply across the opamp's power pins. It provides a local source of current during rapid changes in load. During testing, I added a 100 nF ceramic capacitor directly across those pins.
 
 On the oscilloscope, the unwanted waveform repeated every **7.5 µs**, or about **133 kHz**. That put it above the audible range, so listening to the speaker alone was a poor way to check stability.
 
@@ -130,6 +130,3 @@ Placing the capacitor directly at the supply pins gives high-frequency current a
 - **Supply voltage.** [Texas Instruments specifies a minimum total supply of 10 V for the NE5532](https://www.ti.com/product/NE5532). The three-AA prototype played audio at a nominal 4.5 V, but performance at that voltage is outside the specified operating range. For a battery-powered revision, I would select an op-amp rated for the full battery voltage range and retest stability.
 - **Output power.** The 3 W marking is the speaker's power rating. The amplifier's maximum clean output power is still unmeasured.
 
-## Next bench test
-
-Apply a 1 kHz sine wave and connect an 8 Ω resistive dummy load. Increase the input level until clipping begins, then back off until the waveform is clean. Measure the RMS voltage across the load and calculate output power using $P = V_{\mathrm{RMS}}^2 / (8\,\Omega)$. Record the battery voltage under load alongside the result so the test can be repeated as the cells discharge.
