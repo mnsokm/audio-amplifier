@@ -4,7 +4,7 @@ I designed and built a single-supply amplifier PCB to drive an 8 Ω speaker from
 
 ## Demonstration
 
-
+https://github.com/user-attachments/assets/0d90f2f0-da28-4df8-adb5-675cfbfe0a35
 
 ## Hardware
 
