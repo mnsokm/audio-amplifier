@@ -1,0 +1,21 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: AudioAmp.PcbDoc   2026-12-20  09:56:25
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII Plated RoundHoles File : AudioAmp-Plated.TXT
+ASCII Non-Plated RoundHoles File : AudioAmp-NonPlated.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      28mil (0.7mm)                                             Round             8         PTH        3.17inch (80.61mm)
+T2      28mil (0.711mm)                                           Round             5         PTH        2.07inch (52.70mm)
+T3      32mil (0.8mm)                                             Round             12        PTH        3.18inch (80.71mm)
+T4      33mil (0.85mm)                                            Round             16        PTH        5.68inch (144.39mm)
+T5      35mil (0.9mm)                                             Round             14        PTH        4.53inch (114.98mm)
+T6      43mil (1.1mm)                                             Round             6         PTH        0.66inch (16.87mm)
+T7      160mil (4.064mm)                                          Round             4         NPTH       6.63inch (168.35mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              65
+
+Total Processing Time (hh:mm:ss) : 00:00:00
