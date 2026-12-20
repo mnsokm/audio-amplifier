@@ -1,5 +1,12 @@
 # Battery-Powered Audio Amplifier
 
+# Battery-Powered Audio Amplifier
+
+![Simulation](https://img.shields.io/badge/Simulation-LTspice-darkred)
+![PCB Design](https://img.shields.io/badge/PCB_Design-Altium_Designer-goldenrod)
+![Fabrication](https://img.shields.io/badge/Fabrication-JLCPCB-blue)
+![Testing](https://img.shields.io/badge/Testing-Analog_Discovery_2-green)
+
 I designed and built a single-supply amplifier PCB to drive an 8 Ω speaker from three AA batteries. The op-amp sets the voltage gain, and two complementary Sziklai pairs supply the speaker current. The feedback loop includes the power transistors so the op-amp can correct errors introduced by the output stage.
 
 ## Demonstration
@@ -33,6 +40,32 @@ The schematic shows **U1A as a TLC272CP**. During bench testing I also used an N
 ![Rev B layout showing the input at P1, supply at P2 and speaker output at P3](media/layout.webp)
 
 The Rev B layout includes footprints for RE1 and RE2 and four mounting holes. The photos above show an earlier board.
+
+
+## Design and Fabrication Files
+
+This repository includes the original hardware design files, LTspice simulation and PCB manufacturing outputs.
+
+### Hardware and Simulation
+
+| File | Description | Software |
+| --- | --- | --- |
+| [AudioAmp.SchDoc](Hardware%20and%20Simulation/AudioAmp.SchDoc) | Complete circuit schematic | Altium Designer |
+| [AudioAmp.PcbDoc](Hardware%20and%20Simulation/AudioAmp.PcbDoc) | PCB layout, component placement and routing | Altium Designer |
+| [audioamp_sim.asc](Hardware%20and%20Simulation/audioamp_sim.asc) | Circuit simulation and waveform analysis | LTspice |
+
+### Fabrication Outputs
+
+| Folder | Description |
+| --- | --- |
+| [BOM](Fabrication%20Outputs/BOM/) | Bill of Materials containing component specifications and quantities |
+| [Gerber](Fabrication%20Outputs/Gerber/) | PCB manufacturing files containing copper layers, solder masks, silkscreen and board outline |
+| [NC Drill](Fabrication%20Outputs/NC%20Drill/) | Drilling coordinates and hole sizes for through-hole components and mounting holes |
+
+The Gerber and NC Drill files are intended to be used together for PCB fabrication. The BOM serves as a reference for component sourcing and assembly.
+
+> **Note:** The fabrication files correspond to the revised PCB design (Rev B), incorporating improvements made following the testing of the initial prototype.
+
 
 ## Why use a separate output stage?
 
