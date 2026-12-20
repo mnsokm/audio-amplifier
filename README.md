@@ -265,11 +265,7 @@ The three-AA prototype played audio at a nominal 4.5 V, but performance at that 
 
 For a battery-powered revision, I would select an op-amp rated for the full battery voltage range and retest stability.
 
-https://github.com/user-attachments/assets/e1a3a6d2-9e11-4cae-976e-430910888a59
 
-
-
-https://github.com/user-attachments/assets/34b4d55f-342b-4306-8330-7159cc8ef2f8
 
 
 
