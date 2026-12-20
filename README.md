@@ -1,7 +1,5 @@
 # Battery-Powered Audio Amplifier
 
-# Battery-Powered Audio Amplifier
-
 ![Simulation](https://img.shields.io/badge/Simulation-LTspice-darkred)
 ![PCB Design](https://img.shields.io/badge/PCB_Design-Altium_Designer-goldenrod)
 ![Fabrication](https://img.shields.io/badge/Fabrication-JLCPCB-blue)
