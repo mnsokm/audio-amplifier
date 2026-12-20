@@ -2,11 +2,15 @@
 
 I designed and built a single-supply amplifier PCB to drive an 8 Ω speaker from three AA batteries. The op-amp sets the voltage gain, and two complementary Sziklai pairs supply the speaker current. The feedback loop includes the power transistors so the op-amp can correct errors introduced by the output stage.
 
-**[▶ Open the amplifier demo (8 seconds, MP4 with sound)](media/demo.mp4)**
+## Demonstration
+
+
+
+## Hardware
 
 | Assembled prototype and volume control | Bare PCB, solder side |
 | :---: | :---: |
-| [![Amplifier PCB wired to the volume potentiometer](media/assembled.webp)](media/demo.mp4) | ![Back of the unpopulated board](media/pcb-back.webp) |
+| ![Assembled PCB](media/assembled.webp) | ![Bare PCB](media/pcb-back.webp) |
 
 | Design parameter | Value |
 | --- | --- |
@@ -260,5 +264,12 @@ On the next PCB revision, I would put the capacitor footprint right beside the o
 The three-AA prototype played audio at a nominal 4.5 V, but performance at that voltage is outside the specified operating range.
 
 For a battery-powered revision, I would select an op-amp rated for the full battery voltage range and retest stability.
+
+https://github.com/user-attachments/assets/e1a3a6d2-9e11-4cae-976e-430910888a59
+
+
+
+https://github.com/user-attachments/assets/34b4d55f-342b-4306-8330-7159cc8ef2f8
+
 
 
